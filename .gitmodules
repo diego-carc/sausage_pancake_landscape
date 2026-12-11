@@ -1,0 +1,3 @@
+[submodule "external/yalla"]
+	path = external/yalla
+	url = https://github.com/germannp/yalla.git
