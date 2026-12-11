@@ -26,7 +26,6 @@ class Simulation{
             int n_time_steps,
             int steps_to_redraw,
             float r_max,
-            float r_min,
             float l_max,
             float pi_rep,
             float pi_adh,
@@ -38,7 +37,6 @@ class Simulation{
               n_time_steps{n_time_steps},
               steps_to_redraw{steps_to_redraw},
               r_max{r_max},
-              r_min{r_min},
               l_max{l_max},
               pi_rep{pi_rep},
               pi_adh{pi_adh},
@@ -51,7 +49,6 @@ class Simulation{
                 n_time_steps < 0 ||
                 steps_to_redraw <= 0 ||
                 !(r_max > 0.f) ||
-                !(r_min > 0.f) ||
                 !(dt > 0.f)){
 
                 throw std::invalid_argument(
@@ -92,7 +89,7 @@ class Simulation{
             }
 
             protrusions.reset(
-                new Links{n_cells * prots_per_cell});
+                new Links{n_cells * prots_per_cell, 1});
 
             init_links();
 
@@ -139,7 +136,6 @@ class Simulation{
         int steps_to_redraw;
 
         float r_max;
-        float r_min;
         float l_max;
         float pi_rep;
         float pi_adh;
@@ -170,7 +166,7 @@ class BasicSimulation : public Simulation{
     protected:
         void init_positions() override{
             float initial_separation = 0.8;
-            random_sphere(r_min * initial_separation, *cells);
+            random_sphere(initial_separation, *cells);
         }
 
         void init_angles() override{

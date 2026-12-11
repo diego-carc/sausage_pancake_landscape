@@ -17,7 +17,6 @@ void print_usage(const char* executable){
         << "  --n_time_steps INTEGER\n"
         << "  --steps_to_redraw INTEGER\n"
         << "  --r_max FLOAT\n"
-        << "  --r_min FLOAT\n"
         << "  --l_max FLOAT\n"
         << "  --pi_rep FLOAT\n"
         << "  --pi_adh FLOAT\n"
@@ -95,7 +94,6 @@ int main(int argc, char* argv[]){
             {"--n_time_steps", ""},
             {"--steps_to_redraw", ""},
             {"--r_max", ""},
-            {"--r_min", ""},
             {"--l_max", ""},
             {"--pi_rep", ""},
             {"--pi_adh", ""},
@@ -161,9 +159,6 @@ int main(int argc, char* argv[]){
 
         float r_max = parse_float(
             arguments.at("--r_max"), "--r_max");
-
-        float r_min = parse_float(
-            arguments.at("--r_min"), "--r_min");
             
         float l_max = parse_float(
             arguments.at("--l_max"), "--l_max");
@@ -190,7 +185,6 @@ int main(int argc, char* argv[]){
             n_time_steps,
             steps_to_redraw,
             r_max,
-            r_min,
             l_max,
             pi_rep,
             pi_adh,
